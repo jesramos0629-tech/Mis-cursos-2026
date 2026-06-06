@@ -1,0 +1,43 @@
+---
+title: "Untitled"
+format: html
+---
+
+
+```{r}
+#| echo: false
+#install.packages("reticulate")
+library(reticulate)
+```
+```{r}
+Data <- read.delim("../datos/Human_Resources.csv", sep=",")
+N <- nrow(Data)
+n <- 550
+set.seed(00090510)
+Registros <- sample(1:N, n, replace = FALSE)
+Muestra <- Data[Registros, ]
+```
+
+```{r}
+use_python(
+  "C:/Users/57310/AppData/Local/Programs/Python/Python313/python.exe",
+  required = TRUE
+  )
+```
+
+
+```{python}
+muestra=r.Muestra
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+```
+
+```{python}
+plt.figure(figsize=(10, 6))
+sns.histplot(muestra['Age'], bins=20, kde=True)
+plt.title('Distribución de la Edad')
+plt.xlabel('Edad')
+plt.ylabel('Frecuencia')
+plt.show()
+```
